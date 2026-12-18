@@ -7,25 +7,8 @@ This module contains functions for preprocessing the dataset for regression anal
 '''
 import pandas as pd
 import numpy as np
+import data as data_module
 from sklearn.model_selection import train_test_split
-
-# Dataset columns for regression analysis
-FEATURE_COLUMNS = [
-    "CRIM",
-    "ZN",
-    "INDUS",
-    "CHAS",
-    "NOX",
-    "RM",
-    "AGE",
-    "DIS",
-    "RAD",
-    "TAX",
-    "PTRATIO",
-    "LSTAT"
-]
-
-TARGET_COLUMN = "target"
 
 """
 Load the dataset from a CSV file.
@@ -45,12 +28,14 @@ Prepare the predictor variables (features) from the dataset.
 
 Parameters:
     df (pd.DataFrame): Original dataset.
+    feature_columns (list): List of feature column names.
+    target_column (str): Name of the target column.
 
 Returns:
     X (np.ndarray): Predictor matrix.
     y (np.ndarray): Target vector.
 """
-def prepare_features(df):
+def prepare_features(df, FEATURE_COLUMNS=data_module.FEATURE_COLUMNS, TARGET_COLUMN=data_module.TARGET_COLUMN):
     required_columns = FEATURE_COLUMNS + [TARGET_COLUMN]
     missing_columns = set(required_columns) - set(df.columns)
 
