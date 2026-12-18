@@ -35,12 +35,22 @@ if '__main__' == __name__:
     y_test_pred = reg.predict(X_test, beta_hat)
 
     # Evaluate the model performance
-    rmse = eval.calculate_rmse(y_test, y_test_pred)
-    mae = eval.calculate_mae(y_test, y_test_pred)
-    r2 = eval.calculate_r2(y_test, y_test_pred)
-    residuals = eval.calculate_residuals(y_test, y_test_pred)
+    # 1. Calculate evaluation metrics on the training set
+    rmse_train = eval.calculate_rmse(y_train, y_train_pred)
+    mae_train = eval.calculate_mae(y_train, y_train_pred)
+    r2_train = eval.calculate_r2(y_train, y_train_pred)
+
+    # 2. Calculate evaluation metrics on the test set
+    rmse_test = eval.calculate_rmse(y_test, y_test_pred)
+    mae_test = eval.calculate_mae(y_test, y_test_pred)
+    r2_test = eval.calculate_r2(y_test, y_test_pred)
 
     # Print evaluation metrics
-    print(f"RMSE: {rmse}")
-    print(f"MAE: {mae}")
-    print(f"R^2: {r2}")
+    print("Training Set Evaluation Metrics:")
+    print(f"RMSE: {rmse_train}")
+    print(f"MAE: {mae_train}")
+    print(f"R^2: {r2_train}")
+    print("\nTest Set Evaluation Metrics:")
+    print(f"RMSE: {rmse_test}")
+    print(f"MAE: {mae_test}")
+    print(f"R^2: {r2_test}")
