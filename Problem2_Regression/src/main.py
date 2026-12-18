@@ -10,6 +10,7 @@ import regression as reg
 import evaluation as eval
 import export_csv as exp
 import data as data_module
+import plotting as plot
 
 if '__main__' == __name__:
 
@@ -56,6 +57,10 @@ if '__main__' == __name__:
                               y_test, y_test_pred,
                               train_residuals, test_residuals,
                               'Problem2_Regression/results/metrics/predictions.csv')
+
+    plot.plot_residuals(test_residuals, y_test_pred)
+
+    plot.plot_predictions(y_test, y_test_pred)
 
     # Evaluate the model performance
     # 1. Calculate evaluation metrics on the training set
