@@ -3,8 +3,10 @@ This is the main file for the regression problem. It contains the code to train 
 '''
 import os
 import sys
+from pathlib import Path
 import numpy as np
-sys.path.append(os.path.join(os.path.dirname(__file__), '..'))
+sys.path.append(str(Path(__file__).resolve().parents[2] / "Verification"))
+import verify_regression as verify
 import preprocessing as prep
 import regression as reg
 import evaluation as eval
@@ -78,3 +80,16 @@ if '__main__' == __name__:
 
     # Export evaluation results to CSV
     exp.export_evaluation_csv(evaluation_results, 'Problem2_Regression/results/metrics/evaluation_metrics.csv')
+
+    # 1. Verify the correctness of the regression coefficients and the orthogonality of residuals
+    verify.verify_independent_solver(X_train, y_train)
+
+    # 2. Verify the orthogonality of residuals
+    verify.verify_residual_orthogonality(X_train, y_train, beta_hat)
+
+    # 6. Verify that the training error is less than or equal to the held-out error
+    error_diff = verify.verify_training_heldout_error(
+        training_error=evaluation_results[:3],
+        heldout_error=evaluation_results[3:],
+    )
+    print("Training error is less than or equal to held-out error:", error_diff)
